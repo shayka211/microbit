@@ -1,0 +1,12 @@
+[target.'cfg(all(target_arch = "arm", target_os = "none"))']
+rustflags = [
+  "-C", "link-arg=-Tlink.x",
+]
+
+[build]
+target = "thumbv7em-none-eabihf"
+
+# Shortcuts (run from this folder):
+#   cargo lab     flash + run the cycle-counter lab, results over RTT
+[alias]
+lab = "embed --release --bin cycles"

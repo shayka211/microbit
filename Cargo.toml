@@ -9,6 +9,7 @@ members = [
   "src/10-punch-o-meter",
   "src/11-snake-game",
   "src/12-authenticate",
+  "src/13-cortex-lab",
 ]
 
 [profile.release]

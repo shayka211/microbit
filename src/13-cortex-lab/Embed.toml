@@ -1,0 +1,15 @@
+[default.probe]
+protocol = "Swd"
+
+[default.general]
+chip = "nrf52833_xxAA"
+
+[default.reset]
+# Must run right away: RTT can't attach while the core is halted at reset.
+halt_afterwards = false
+
+[default.rtt]
+enabled = true
+
+[default.gdb]
+enabled = false

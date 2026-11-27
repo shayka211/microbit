@@ -1,0 +1,26 @@
+[package]
+name = "cortex-lab"
+version = "0.1.0"
+edition = "2021"
+description = "Hands-on Cortex-M4 experiments on the micro:bit v2 (nRF52833)"
+
+[lib]
+name = "cortex_lab"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cycles"
+path = "src/main.rs"
+
+[dependencies]
+cortex-m = { version = "0.7.3", features = ["critical-section-single-core"] }
+cortex-m-rt = "0.7.0"
+rtt-target = { version = "0.3.1", features = ["cortex-m"] }
+panic-rtt-target = { version = "0.1.2", features = ["cortex-m"] }
+# Same versions as the authenticator (src/12-authenticate), so the numbers
+# describe the code that actually runs at login.
+# `compress`: only makes `compress256` public so one block can be timed.
+sha2 = { version = "0.10", default-features = false, features = ["compress"] }
+hmac = { version = "0.12", default-features = false }
+# Software AES, to compare against the nRF52's ECB (AES) peripheral.
+aes = "0.8"
